@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestão de Clientes</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <h1>Gestão de Clientes</h1>
+      <p class="subtitle">Frontend HTML, CSS e JS</p>
+
+      <nav>
+        <button class="menu-btn active" onclick="mostrarTela('home', this)">Início</button>
+        <button class="menu-btn" onclick="mostrarTela('cadastroCliente', this)">Cadastrar Cliente</button>
+        <button class="menu-btn" onclick="mostrarTela('consultaCliente', this); listarClientes();">Consultar Clientes</button>
+        <button class="menu-btn" onclick="mostrarTela('cadastroTermo', this)">Cadastrar Termo de Uso</button>
+        <button class="menu-btn" onclick="mostrarTela('consultaTermo', this); listarTermos();">Consultar Termos</button>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <section id="home" class="screen active-screen">
+        <div class="card hero">
+          <h2>Sistema de Gestão</h2>
+          <p>Use o menu lateral para cadastrar e consultar Clientes e Termos de Uso.</p>
+          <div class="info-grid">
+            <div>
+              <strong>API Cliente</strong>
+              <span>http://localhost:8081/clientes</span>
+            </div>
+            <div>
+              <strong>API Termo de Uso</strong>
+              <span>http://localhost:8082/termos-uso</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="cadastroCliente" class="screen">
+        <div class="card">
+          <h2>Cadastrar Cliente</h2>
+          <form id="formCliente">
+            <label>Nome</label>
+            <input type="text" id="clienteNome" placeholder="Ex: João Silva" required />
+
+            <label>Telefone</label>
+            <input type="text" id="clienteTelefone" placeholder="Ex: (16) 99999-9999" required />
+
+            <label>Email</label>
+            <input type="email" id="clienteEmail" placeholder="Ex: joao@email.com" required />
+
+            <label class="checkbox">
+              <input type="checkbox" id="clienteTermoUso" />
+              Aceitou o termo de uso
+            </label>
+
+            <button type="submit" class="primary">Salvar Cliente</button>
+          </form>
+          <p id="msgCliente" class="message"></p>
+        </div>
+      </section>
+
+      <section id="consultaCliente" class="screen">
+        <div class="card">
+          <div class="header-row">
+            <h2>Clientes Cadastrados</h2>
+            <button onclick="listarClientes()" class="secondary">Atualizar</button>
+          </div>
+          <div class="table-area">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Nome</th>
+                  <th>Telefone</th>
+                  <th>Email</th>
+                  <th>Termo</th>
+                </tr>
+              </thead>
+              <tbody id="tabelaClientes"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="cadastroTermo" class="screen">
+        <div class="card">
+          <h2>Cadastrar Termo de Uso</h2>
+          <form id="formTermo">
+            <label>Descrição</label>
+            <textarea id="termoDescricao" placeholder="Ex: Termo de uso versão 1.0" required></textarea>
+
+            <label>Data</label>
+            <input type="date" id="termoData" required />
+
+            <label class="checkbox">
+              <input type="checkbox" id="termoStatus" checked />
+              Termo ativo
+            </label>
+
+            <button type="submit" class="primary">Salvar Termo</button>
+          </form>
+          <p id="msgTermo" class="message"></p>
+        </div>
+      </section>
+
+      <section id="consultaTermo" class="screen">
+        <div class="card">
+          <div class="header-row">
+            <h2>Termos de Uso</h2>
+            <button onclick="listarTermos()" class="secondary">Atualizar</button>
+          </div>
+          <div class="table-area">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Descrição</th>
+                  <th>Data</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="tabelaTermos"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
